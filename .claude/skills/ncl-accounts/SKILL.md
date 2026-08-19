@@ -7,7 +7,7 @@ description: Set up 2+ Claude Code accounts on one machine (isolated credentials
 
 Help the user run **two or more Claude Code accounts on one machine** the way that actually
 works: isolate credentials per account so a token never wipes the primary Keychain login
-(Claude Code bug #37512), while sharing setup (skills, CLAUDE.md, MCP, project trust) via
+(Claude Code bug #37512), while sharing setup (skills, AGENTS.md, MCP, project trust) via
 symlink. Full rationale: `docs/multi-account.md`.
 
 Conduct the conversation in the user's language (English / Español).

@@ -15,7 +15,7 @@ set -euo pipefail
 
 PRIMARY="${CLAUDE_PRIMARY_DIR:-$HOME/.claude}"
 PRIMARY_JSON="${CLAUDE_PRIMARY_JSON:-$HOME/.claude.json}"
-SHARED=(CLAUDE.md settings.json settings.local.json skills commands plugins context output-styles)
+SHARED=(AGENTS.md CLAUDE.md settings.json settings.local.json skills commands plugins context output-styles)
 
 [ -d "$PRIMARY" ] || { echo "Primary config dir not found: $PRIMARY (set CLAUDE_PRIMARY_DIR)"; exit 1; }
 

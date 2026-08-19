@@ -39,7 +39,7 @@ PRIMARY="${CLAUDE_PRIMARY_DIR:-$HOME/.claude}"
 shopt -s nullglob
 for a in "$PRIMARY"-*; do
   [ -d "$a" ] || continue
-  { [ -L "$a/CLAUDE.md" ] || [ -L "$a/skills" ]; } \
+  { [ -L "$a/AGENTS.md" ] || [ -L "$a/CLAUDE.md" ] || [ -L "$a/skills" ]; } \
     && say_ok "account synced: $(basename "$a")" \
     || say_warn "account not synced: $(basename "$a") — run bin/ncl-sync-accounts.sh"
 done

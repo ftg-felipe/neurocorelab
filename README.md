@@ -46,7 +46,8 @@ yes, so the `SessionStart`/`PostToolUse` hooks and the statusline activate. Then
 It interviews you (**in English or Spanish — your choice at this step**) and configures —
 immediately — everything the author once built by hand: identity, repo map, accounts,
 connectors. On every later session, a hook reminds you if setup is still pending, and the
-`CLAUDE.md` at the repo root loads your cortex (`INDEX.md`) into the session automatically.
+`AGENTS.md` at the repo root loads your cortex (`INDEX.md`) into the session automatically
+(`CLAUDE.md` is a thin wrapper that imports it).
 
 > The repo itself is English-only. The *only* bilingual moment is this onboarding, where you
 > pick the language the agent talks to you in.

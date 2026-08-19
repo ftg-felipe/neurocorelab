@@ -11,7 +11,7 @@ token) hits two pains:
 1. **Daily `/login`.** Running `claude` with a token wipes the primary account's Keychain login
    on exit — a known Claude Code bug (**#37512**): `CLAUDE_CODE_OAUTH_TOKEN` deletes the
    Keychain item on exit.
-2. **Lost context.** Each account starts from zero — no skills, no `CLAUDE.md`, no MCP servers,
+2. **Lost context.** Each account starts from zero — no skills, no `AGENTS.md`, no MCP servers,
    re-trusting every project — if you isolate config to avoid #1.
 
 ## The fix (one line)
@@ -23,7 +23,7 @@ setup from the primary so it inherits all context without duplication.
 
 | Isolated per account (protects login) | Shared via symlink (inherits context) |
 |---|---|
-| Credentials / session (Keychain, tokens) | `CLAUDE.md` (incl. NeuroCoreLab `@import`) |
+| Credentials / session (Keychain, tokens) | `AGENTS.md` + its `CLAUDE.md` wrapper (incl. NeuroCoreLab `@import`) |
 | `projects/`, cache, history | `settings.json`, `settings.local.json` |
 | `oauthAccount` (comes from the token) | `skills/`, `commands/`, `plugins/`, `context/`, `output-styles/` |
 
@@ -66,7 +66,7 @@ the others read. On top of that:
 | A token errored / the year is near | `claude setup-token` in the owner account → update `CLAUDE_TOKEN_<NAME>` |
 
 ## Notes
-- Editing the primary setup once (`~/.claude/CLAUDE.md`, `settings.json`) affects all accounts —
+- Editing the primary setup once (`~/.claude/AGENTS.md`, `settings.json`) affects all accounts —
   they symlink to it.
 - `ncl-sync-accounts.sh` never copies `oauthAccount` or credentials — that isolation is exactly
   what protects the Keychain (#37512).
