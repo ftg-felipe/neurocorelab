@@ -2,6 +2,15 @@
 
 All notable changes to NeuroCoreLab. Format loosely follows Keep a Changelog.
 
+## [Unreleased]
+
+### Changed
+- **Tool-agnostic context** — the root context file is now `AGENTS.md` (the cross-tool
+  convention read natively by Claude Code, Codex, Cursor, Gemini CLI and Copilot).
+  `CLAUDE.md` remains as a 5-line wrapper that imports it, so nothing breaks on upgrade.
+- **`bin/ncl-sync-accounts.sh`** now symlinks `AGENTS.md` alongside `CLAUDE.md`;
+  `bin/ncl-doctor.sh` accepts either as proof an account is synced.
+
 ## [0.1.0] — 2026-07-17
 Initial engine — agnostic, distributable, English (bilingual only at onboarding).
 
